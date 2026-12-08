@@ -63,4 +63,10 @@ Measured from `npm run build` (`vite build`) before and after switching `AgentPa
 | Before `React.lazy` | `193.98 kB` (`gzip: 63.32 kB`) | — (bundled in main JS) |
 | After `React.lazy` | `195.12 kB` (`gzip: 63.82 kB`) | `0.24 kB` (`gzip: 0.20 kB`) |
 
+## Task 3: Richardson Maturity Model
+
+This REST API reaches **Level 2 (HTTP Verbs and Status Codes)** of the Richardson Maturity Model.
+It exposes distinct resource-oriented URIs under `/api/v1/` (such as `/api/v1/hubs` and `/api/v1/parcels`) paired with appropriate HTTP methods (`GET`, `POST`, `PATCH`) and standard HTTP status codes (`200`, `201`, `400`, `401`, `403`, `404`, `409`), without HATEOAS hypermedia links required for Level 3.
+
+
 

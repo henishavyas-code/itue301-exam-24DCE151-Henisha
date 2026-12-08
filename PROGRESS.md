@@ -22,4 +22,19 @@
 - Added `Parcel.calculateCharge(weightKg, serviceType)` implementing `₹50 + ₹20/kg`, `×1.5` for `express`, rounded to the nearest rupee (`2 kg express = ₹135`).
 - Verified all schema validations, defaults, compound index, and charge formula calculations.
 
+## Phase 4: REST API, Middleware Pipeline, JWT Auth, and Validation (Completed)
+- Installed `jsonwebtoken`, `bcrypt`, and `cors` in `backend/`.
+- Implemented middleware files under `backend/middleware/`: `requestLogger.js`, `authGuard.js`, `authorize.js`, `validateParcel.js`, and `errorHandler.js` (404 handler + global error handler mapping Mongoose `ValidationError` -> `400`, duplicate key `11000` -> `409`, and `CastError` -> `400` without stack traces).
+- Implemented the 8 required `/api/v1/` endpoints across `backend/routes/authRoutes.js`, `hubRoutes.js`, and `parcelRoutes.js`:
+  - `POST /api/v1/auth/register` (bcrypt hash, role forced to `'customer'`, password never returned)
+  - `POST /api/v1/auth/login` (JWT with `{ id, role }`, `1h` expiry)
+  - `GET /api/v1/hubs` & `PATCH /api/v1/hubs/:id` (agent toggle `isOperational`)
+  - `POST /api/v1/parcels` (operational hub check, server-side charge calculation, generated `SP...` trackingId)
+  - `GET /api/v1/parcels/my` (filtered by `req.user.id`, sorted newest first, `.populate('originHubId', 'name city')`)
+  - `PATCH /api/v1/parcels/:id/cancel` (owner-only 403 check, only when `booked`)
+  - `PATCH /api/v1/parcels/:id/status` (agent-only forward-only `FLOW` transition)
+- Wired middleware pipeline order in `backend/server.js` and documented Richardson Maturity Model Level 2 in `README.md`.
+- Verified all 8 endpoints, JWT expiry, role/ownership guards, validation rules, error mappings, and `requestLogger` output against MongoDB.
+
+
 
