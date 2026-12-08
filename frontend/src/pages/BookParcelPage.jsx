@@ -128,7 +128,11 @@ export default function BookParcelPage() {
               required
             >
               <option value="">
-                {hubsLoading ? 'Loading hubs...' : '-- Select Origin Hub --'}
+                {hubsLoading
+                  ? 'Loading hubs...'
+                  : hubs.length === 0
+                    ? '-- No hubs available --'
+                    : '-- Select Origin Hub --'}
               </option>
               {hubs.map((hub) => (
                 <option

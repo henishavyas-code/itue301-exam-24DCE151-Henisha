@@ -36,5 +36,13 @@
 - Wired middleware pipeline order in `backend/server.js` and documented Richardson Maturity Model Level 2 in `README.md`.
 - Verified all 8 endpoints, JWT expiry, role/ownership guards, validation rules, error mappings, and `requestLogger` output against MongoDB.
 
+## Phase 5+6: Full-Stack Integration, Caching, and Event-Driven Notifications (Completed)
+- Installed `node-cache` in `backend/` and added `backend/seed.js` (seeded 3 initial hubs in `swiftparcel`, including one with `isOperational: false`).
+- Polished `AuthContext` (`useCallback` on `login`/`logout`) and `BookParcelPage` empty-hub select state; verified frontend booking (`POST /api/v1/parcels`), parcel listing (`GET /api/v1/parcels/my`), and cancellation (`PATCH /api/v1/parcels/:id/cancel`) integration and `npm run build` (`AgentPanel-D-ptoANI.js` lazy chunk `0.24 kB`).
+- Implemented `node-cache` (`stdTTL: 60`, key `'hubs:all'`) in `backend/routes/hubRoutes.js` with `X-Cache: MISS` / `HIT` headers on `GET /api/v1/hubs` and cache invalidation (`hubCache.del`) on `PATCH /api/v1/hubs/:id`; exposed `X-Cache` in CORS config in `backend/server.js`.
+- Implemented custom `ParcelEventEmitter` in `backend/events/parcelEvents.js` and async 2-second SMS simulation listener in `backend/listeners/notificationListener.js` (registered once in `backend/server.js`), emitting `parcel-booked` with `{ trackingId, destinationCity, email }` from `POST /api/v1/parcels` without delaying the `201` response.
+- Verified `X-Cache: MISS`/`HIT`/invalidation, non-blocking `201` response logged before `[NOTIFY] done`, listener error isolation, and documented cache timings and multi-instance scaling analysis in `README.md`.
+
+
 
 

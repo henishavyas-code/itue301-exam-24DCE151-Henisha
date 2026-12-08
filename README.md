@@ -29,6 +29,7 @@ Copy `.env.example` to `.env` in the project root (or inside `backend/`) and upd
 
 1. Install MongoDB Community Server locally (or create a free MongoDB Atlas cluster).
 2. Ensure the MongoDB service is running locally on port `27017` (default URI: `mongodb://127.0.0.1:27017/swiftparcel`), or paste your MongoDB Atlas connection string into `MONGO_URI` in `.env`.
+3. Seed the initial 3 hubs (including one with `isOperational: false`) by running `node seed.js` inside `backend/`.
 
 ## Installation & Running
 
@@ -67,6 +68,25 @@ Measured from `npm run build` (`vite build`) before and after switching `AgentPa
 
 This REST API reaches **Level 2 (HTTP Verbs and Status Codes)** of the Richardson Maturity Model.
 It exposes distinct resource-oriented URIs under `/api/v1/` (such as `/api/v1/hubs` and `/api/v1/parcels`) paired with appropriate HTTP methods (`GET`, `POST`, `PATCH`) and standard HTTP status codes (`200`, `201`, `400`, `401`, `403`, `404`, `409`), without HATEOAS hypermedia links required for Level 3.
+
+## Task 5: Caching Response Times & Scaling Analysis
+
+### Cache Response-Time Evidence (`GET /api/v1/hubs`)
+
+Server-side `requestLogger` response times measured across 3 cache `MISS` calls (with `PATCH /api/v1/hubs/:id` invalidation between misses) and 3 cache `HIT` calls:
+
+| Run | `X-Cache: MISS` (ms) | `X-Cache: HIT` (ms) |
+| --- | --- | --- |
+| Run 1 | `6 ms` | `1 ms` |
+| Run 2 | `3 ms` | `0 ms` |
+| Run 3 | `3 ms` | `1 ms` |
+| **Average** | **`4.00 ms`** | **`0.67 ms`** |
+
+Cache hits serve hub data directly from in-memory `node-cache` without querying MongoDB, reducing average server response time from `4.00 ms` to `0.67 ms`.
+
+### Multi-Instance Scaling Analysis
+
+Running 3 backend instances behind a load balancer breaks both in-memory `node-cache` and the in-process `EventEmitter` because each instance keeps isolated local state in its own memory. When one instance invalidates `'hubs:all'` on `PATCH /api/v1/hubs/:id`, the other two instances continue serving stale cached hubs, while pending 2-second `EventEmitter` notifications are lost if the emitting instance crashes or restarts. Replace `node-cache` with a shared distributed cache such as **Redis**, and replace `EventEmitter` with a durable message queue/broker such as **BullMQ (Redis)** or **RabbitMQ**. This follows **stateless service design**, keeping shared state and background jobs external so any API instance can handle any request identically.
 
 
 
