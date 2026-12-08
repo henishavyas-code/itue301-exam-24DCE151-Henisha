@@ -14,3 +14,12 @@
 - Implemented presentational `ParcelCard` component displaying `trackingId`, `destinationCity`, `weightKg`, `serviceType`, `status` (coloured pill badge via colour-map), `charge`, conditional `EXPRESS` badge, and conditional `Cancel` button calling `onCancel(trackingId)` when `status === 'booked'`.
 - Implemented `LoginPage` (`/`), `BookParcelPage` (`/book` with live render-derived estimated charge and `POST /api/v1/parcels`), `MyParcelsPage` (`/my-parcels` with `GET /api/v1/parcels/my`, loading/error/401 handling, client-side status dropdown filter, and `PATCH /api/v1/parcels/:id/cancel` state update), and lazy-loaded `AgentPanel` (`/agent` via `React.lazy` + `Suspense`).
 - Verified `npm run build` before (`index-CTF3yfg7.js`: `193.98 kB`) and after (`index-_3adBNM-.js`: `195.12 kB`, separate `AgentPanel-DWMYziay.js`: `0.24 kB`) lazy loading, and recorded the measurements in `README.md`.
+
+## Phase 3: Mongoose Schemas and Charge Formula (Completed)
+- Created `backend/models/Customer.js` (`name`, `email` unique/lowercase, `password` `select: false`, `phone`, `role` enum `customer | agent | admin` defaulting to `'customer'`, `{ timestamps: true }`).
+- Created `backend/models/Hub.js` (`name`, `city`, `pincode` matching `/^\d{6}$/`, `isOperational` Boolean defaulting to `true`, `{ timestamps: true }`).
+- Created `backend/models/Parcel.js` (`trackingId` required/unique, `customerId` ref `Customer`, `originHubId` ref `Hub`, `destinationCity`, `weightKg` `0.1..30`, `serviceType` enum `standard | express` defaulting to `'standard'`, `charge` `min: 0`, `status` enum `booked | in-transit | out-for-delivery | delivered | cancelled` defaulting to `'booked'`, `{ timestamps: true }`, compound index `{ customerId: 1, createdAt: -1 }`).
+- Added `Parcel.calculateCharge(weightKg, serviceType)` implementing `₹50 + ₹20/kg`, `×1.5` for `express`, rounded to the nearest rupee (`2 kg express = ₹135`).
+- Verified all schema validations, defaults, compound index, and charge formula calculations.
+
+
