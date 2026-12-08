@@ -43,6 +43,14 @@
 - Implemented custom `ParcelEventEmitter` in `backend/events/parcelEvents.js` and async 2-second SMS simulation listener in `backend/listeners/notificationListener.js` (registered once in `backend/server.js`), emitting `parcel-booked` with `{ trackingId, destinationCity, email }` from `POST /api/v1/parcels` without delaying the `201` response.
 - Verified `X-Cache: MISS`/`HIT`/invalidation, non-blocking `201` response logged before `[NOTIFY] done`, listener error isolation, and documented cache timings and multi-instance scaling analysis in `README.md`.
 
+## Phase 7: Set A Audit, Full Verification, and Evidence Collection (Completed)
+- Audited all frontend components/pages, Mongoose models, middleware, and the 8 `/api/v1/` endpoints strictly against ITUE301 Set A requirements.
+- Wrapped `Customer` lookup + `parcelEvents.emit('parcel-booked', ...)` inside a `try/catch` in `backend/routes/parcelRoutes.js` so notification preparation errors cannot prevent returning `201` after saving a parcel, and updated `JWT_SECRET` description in `README.md`.
+- Verified full backend suite (`FULL PHASE 7 AUDIT SUITE PASSED`), `npm run build` (`dist/assets/AgentPanel-D-ptoANI.js` separate chunk `0.24 kB`), and live server + MongoDB `swiftparcel` flow (`201` booking `SP1796722291918443` `charge: 135`, `400` inactive hub error, `409` duplicate email, `X-Cache: MISS`/`HIT` + invalidation, `[POST] [/api/v1/parcels] [201] [10 ms]` logged before `[NOTIFY] done`, and persisted `Parcel` document in `swiftparcel`).
+- Seeded live demo data in `swiftparcel` (3 hubs, `agent@swiftparcel.test`, `riya@swiftparcel.test`, and 3 parcels across `booked`, `in-transit`, and `cancelled` statuses) ready for browser/Postman/Compass screenshots.
+- Browser UI screenshots could not be captured automatically because Chrome remote debugging was not enabled (`DevToolsActivePort` missing at `chrome://inspect/#remote-debugging`); Postman Desktop and MongoDB Compass Desktop screenshots require capturing directly in those desktop tools.
+
+
 
 
 

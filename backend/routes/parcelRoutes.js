@@ -49,12 +49,16 @@ router.post('/', authGuard, authorize('customer'), validateParcel, async (req, r
     parcel.charge = Parcel.calculateCharge(parcel.weightKg, parcel.serviceType);
     await parcel.save();
 
-    const customer = await Customer.findById(req.user.id).select('email');
-    parcelEvents.emit('parcel-booked', {
-      trackingId: parcel.trackingId,
-      destinationCity: parcel.destinationCity,
-      email: customer ? customer.email : '',
-    });
+    try {
+      const customer = await Customer.findById(req.user.id).select('email');
+      parcelEvents.emit('parcel-booked', {
+        trackingId: parcel.trackingId,
+        destinationCity: parcel.destinationCity,
+        email: customer ? customer.email : '',
+      });
+    } catch (notifyErr) {
+      console.error('[NOTIFY] emit preparation error:', notifyErr.message);
+    }
 
     return res.status(201).json({
       success: true,

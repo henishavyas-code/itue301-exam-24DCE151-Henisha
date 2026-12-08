@@ -21,7 +21,7 @@ Copy `.env.example` to `.env` in the project root (or inside `backend/`) and upd
 | --- | --- | --- |
 | `PORT` | Port for the Express backend server | `5000` |
 | `MONGO_URI` | MongoDB connection string used by Mongoose | `mongodb://127.0.0.1:27017/swiftparcel` |
-| `JWT_SECRET` | Secret key for signing JWT tokens (used in later tasks) | `replace_with_a_strong_secret` |
+| `JWT_SECRET` | Secret key for signing JWT tokens | `replace_with_a_strong_secret` |
 
 > Never commit your real `.env` file.
 
