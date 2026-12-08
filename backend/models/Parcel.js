@@ -66,3 +66,4 @@ parcelSchema.statics.calculateCharge = function calculateCharge(
 };
 
 module.exports = mongoose.model('Parcel', parcelSchema);
+

@@ -27,3 +27,4 @@ const hubSchema = new mongoose.Schema(
 );
 
 module.exports = mongoose.model('Hub', hubSchema);
+
