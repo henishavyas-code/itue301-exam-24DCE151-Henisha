@@ -46,8 +46,21 @@ node server.js
 
 ### Frontend
 
+Configure `frontend/.env` if your backend runs on a custom URL (see `frontend/.env.example`, defaults to `http://localhost:5000` via `VITE_API_URL`):
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+
+## Task 2: Lazy Loading Bundle Evidence
+
+Measured from `npm run build` (`vite build`) before and after switching `AgentPanel` to `React.lazy` + `Suspense`:
+
+| Build State | Main JS Bundle (`index-*.js`) | Lazy Chunk (`AgentPanel-*.js`) |
+| --- | --- | --- |
+| Before `React.lazy` | `193.98 kB` (`gzip: 63.32 kB`) | — (bundled in main JS) |
+| After `React.lazy` | `195.12 kB` (`gzip: 63.82 kB`) | `0.24 kB` (`gzip: 0.20 kB`) |
+
+
