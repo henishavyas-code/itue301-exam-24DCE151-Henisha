@@ -62,7 +62,7 @@ Measured from `npm run build` (`vite build`) before and after switching `AgentPa
 | Build State | Main JS Bundle (`index-*.js`) | Lazy Chunk (`AgentPanel-*.js`) |
 | --- | --- | --- |
 | Before `React.lazy` | `193.98 kB` (`gzip: 63.32 kB`) | — (bundled in main JS) |
-| After `React.lazy` | `195.12 kB` (`gzip: 63.82 kB`) | `0.24 kB` (`gzip: 0.20 kB`) |
+| After `React.lazy` | `195.19 kB` (`gzip: 63.85 kB`) | `0.24 kB` (`gzip: 0.20 kB`) |
 
 ## Task 3: Richardson Maturity Model
 

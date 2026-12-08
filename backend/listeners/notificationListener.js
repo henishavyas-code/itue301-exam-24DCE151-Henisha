@@ -28,3 +28,4 @@ parcelEvents.on('parcel-booked', async (payload) => {
 parcelEvents.on('error', (err) => {
   console.error(`[NOTIFY] emitter error ${new Date().toISOString()}:`, err.message);
 });
+

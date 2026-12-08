@@ -50,6 +50,21 @@
 - Seeded live demo data in `swiftparcel` (3 hubs, `agent@swiftparcel.test`, `riya@swiftparcel.test`, and 3 parcels across `booked`, `in-transit`, and `cancelled` statuses) ready for browser/Postman/Compass screenshots.
 - Browser UI screenshots could not be captured automatically because Chrome remote debugging was not enabled (`DevToolsActivePort` missing at `chrome://inspect/#remote-debugging`); Postman Desktop and MongoDB Compass Desktop screenshots require capturing directly in those desktop tools.
 
+## Phase 8: Final Submission Audit (Completed)
+- Audited all Phases 1-7 against ITUE301 Set A requirements: React pages/components, `AuthContext`, protected/lazy routing, 8 `/api/v1/` endpoints, 5 middleware files, Mongoose schemas/validations/compound index, `node-cache` (`X-Cache: MISS`/`HIT` + invalidation), and non-blocking `EventEmitter` 2-second notification listener.
+- Verified `.env.example` and `.gitignore` (`.env`, `node_modules/`, and `dist/` remain untracked), and updated `README.md` After-lazy bundle size row (`195.19 kB` / `0.24 kB`) to match the latest `npm run build` output (`1.19s`).
+- Verified `FULL PHASE 7 AUDIT SUITE PASSED` and live `swiftparcel` DB state (`{ hubs: 3, customers: 2, parcels: 4 }`).
+- Checked GitHub sync: remote `origin` (`https://github.com/henishavyas-code/itue301-exam-24DCE151-Henisha.git`) is currently at `1af60d8`; local `main` is ahead and must be pushed (`git push origin main`) before final submission.
+- Remaining screenshot/report items for `[RollNo]_SetA_Report.pdf` (not yet captured as image files):
+  1. Chrome screenshot of `MyParcelsPage` showing `ParcelCard` status badges and client-side filter.
+  2. Chrome DevTools Network tab (Slow 3G) screenshot showing `AgentPanel-*.js` downloads only when `/agent` is opened (plus terminal/build output screenshot showing separate `AgentPanel` chunk).
+  3. Postman screenshot of `POST /api/v1/parcels` returning `201`.
+  4. Postman screenshot of a `400` or `409` Task 4 error response.
+  5. Postman screenshot showing `X-Cache: MISS` then `HIT` headers on `GET /api/v1/hubs`.
+  6. Terminal screenshot showing `[POST] [/api/v1/parcels] [201]` logged before `[NOTIFY] done`.
+  7. MongoDB Compass/Atlas screenshot showing a saved `Parcel` document in `swiftparcel`.
+
+
 
 
 
